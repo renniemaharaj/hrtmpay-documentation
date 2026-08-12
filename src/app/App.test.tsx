@@ -1,0 +1,41 @@
+import { Provider, createStore } from 'jotai'
+import { render, screen, waitFor } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { App } from './App'
+
+function renderApp() {
+  return render(
+    <Provider store={createStore()}>
+      <App />
+    </Provider>,
+  )
+}
+
+describe('App', () => {
+  it('opens search with the keyboard, filters real content, and navigates to it', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.keyboard('{Control>}k{/Control}')
+    const query = screen.getByRole('textbox', { name: 'Search query' })
+    await user.type(query, 'income tax slabs')
+    await user.click(screen.getByRole('button', { name: /Configure income tax slabs/i }))
+
+    await waitFor(() => {
+      expect(
+        screen.getByRole('heading', { level: 1, name: 'Payroll tax and reports' }),
+      ).toBeInTheDocument()
+    })
+    expect(window.location.hash).toBe('#/payroll-tax-and-reports/configure-income-tax-slabs')
+  })
+
+  it('switches theme and persists the choice', async () => {
+    const user = userEvent.setup()
+    renderApp()
+
+    await user.click(screen.getByRole('button', { name: 'Use dark theme' }))
+
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
+    expect(window.localStorage.getItem('hr-docs-theme')).toBe('dark')
+  })
+})

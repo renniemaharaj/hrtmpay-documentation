@@ -1,8 +1,8 @@
 # Frappe HR documentation starter
 
-A tiny React + Vite documentation app inspired by the information architecture and visual language of the supplied Frappe HR feature pages. It includes all nine requested topics, a fully worked Payroll page, local payroll screenshots, responsive navigation, full-site search, semantic headings, previous/next links, and light/dark themes.
+A typed React documentation app inspired by the public Frappe HR feature pages. The app uses Vite, SWC, strict TypeScript, Jotai, Vitest, Testing Library, ESLint, Prettier, and Husky.
 
-## Run it
+## Start the app
 
 ```bash
 npm install
@@ -11,18 +11,25 @@ npm run dev
 
 Build a production bundle with `npm run build`.
 
-## Modify the documentation
+## Edit documentation
 
-Most day-to-day edits happen in `src/data/docs.js`:
+Each topic has one plain TypeScript file in `src/content/pages`. A page contains a title, category, description, and a list of sections. Most documentation updates only require editing one of these files.
 
-- `navigation` controls sidebar groups and page order.
-- `pages` controls page titles, introductions, sections, notes, steps, and images.
-- Add an image to `public/assets/`, then use its `/assets/filename.ext` path in a section.
+To add a new page:
 
-The shared shell and document components live in `src/App.jsx`. Design tokens, responsive rules, and typography live in `src/styles.css`.
+1. Add its slug to `src/types/documentation.ts`.
+2. Create its content file in `src/content/pages`.
+3. Export it from `src/content/pages/index.ts`.
+4. Add the slug to `src/config/navigation.ts`.
 
-## Source notes
+The application renders every page through the reusable components in `src/components/documentation`. Navigation and page content stay separate.
 
-The research sources were the nine public pages supplied in the project brief, including [Payroll](https://frappe.io/hr/payroll) and [Payroll Tax & Reports](https://frappe.io/hr/payroll-tax-and-reports). The starter adapts their subject structure into concise documentation-oriented copy; it does not embed the original site or depend on its Builder markup.
+Add images to `public/assets`, then reference them with a path such as `/assets/example.webp`. Replace the included Frappe screenshots with images from your modified product before publishing.
 
-The five payroll screenshots in `public/assets/` were downloaded from the public Frappe Payroll page and remain attributable to Frappe. Replace them with screenshots of your modified product before publishing your own documentation.
+## Quality checks
+
+```bash
+npm run quality
+```
+
+The pre-commit hook runs the same quality gate. It checks prohibited characters, formatting, lint rules, TypeScript, focused tests, and the production build.

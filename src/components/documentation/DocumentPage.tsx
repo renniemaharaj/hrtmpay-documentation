@@ -1,0 +1,58 @@
+import { useState } from 'react'
+import { slugify } from '../../lib/slugify'
+import type { DocumentPage as DocumentPageContent, PageSlug } from '../../types/documentation'
+import { Icon } from '../ui/Icon'
+import { DocumentSection } from './DocumentSection'
+import { OnThisPage } from './OnThisPage'
+import { PageNavigation } from './PageNavigation'
+
+interface DocumentPageProps {
+  page: DocumentPageContent
+  pageSlug: PageSlug
+}
+
+export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
+  const [copied, setCopied] = useState(false)
+
+  const copyLink = async (): Promise<void> => {
+    await navigator.clipboard.writeText(window.location.href)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1600)
+  }
+
+  return (
+    <div className="document-grid">
+      <main className="document" id="main-content">
+        <div className="hero">
+          <div className="eyebrow">{page.category}</div>
+          <h1>{page.title}</h1>
+          <p className="lead">{page.description}</p>
+          <div className="hero-actions">
+            <button className="quiet-button" onClick={() => void copyLink()} type="button">
+              <Icon name={copied ? 'check' : 'copy'} size={16} />
+              {copied ? 'Copied' : 'Copy link'}
+            </button>
+            <span>Updated Aug 12, 2026</span>
+          </div>
+        </div>
+        {page.note && (
+          <aside className="note">
+            <span>Note</span>
+            <p>{page.note}</p>
+          </aside>
+        )}
+        <OnThisPage mobile pageSlug={pageSlug} sections={page.sections} />
+        {page.sections.map((section, index) => (
+          <DocumentSection
+            index={index}
+            key={slugify(section.title)}
+            pageSlug={pageSlug}
+            section={section}
+          />
+        ))}
+        <PageNavigation pageSlug={pageSlug} />
+      </main>
+      <OnThisPage pageSlug={pageSlug} sections={page.sections} />
+    </div>
+  )
+}
