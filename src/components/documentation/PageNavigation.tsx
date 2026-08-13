@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { pageOrder } from '../../config/navigation'
 import { pages } from '../../content/pages'
 import { pageHref } from '../../lib/routing'
@@ -16,22 +17,22 @@ export function PageNavigation({ pageSlug }: PageNavigationProps) {
   return (
     <nav aria-label="Previous and next pages" className="page-nav">
       {previousSlug ? (
-        <a href={pageHref(previousSlug)}>
+        <Link to={pageHref(previousSlug)}>
           <small>Previous</small>
           <span className="nav-link-label previous-label">
             <Icon name="next" size={15} /> {pages[previousSlug].title}
           </span>
-        </a>
+        </Link>
       ) : (
         <span />
       )}
       {nextSlug && (
-        <a className="next" href={pageHref(nextSlug)}>
+        <Link className="next" to={pageHref(nextSlug)}>
           <small>Next</small>
           <span className="nav-link-label">
             {pages[nextSlug].title} <Icon name="next" size={15} />
           </span>
-        </a>
+        </Link>
       )}
     </nav>
   )

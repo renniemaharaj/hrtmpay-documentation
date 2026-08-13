@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { pageHref } from '../../lib/routing'
 import { slugify } from '../../lib/slugify'
 import type {
@@ -21,7 +22,7 @@ export function DocumentSection({ index, pageSlug, section }: DocumentSectionPro
     <section className="doc-section" id={id}>
       <div className="section-number">{String(index + 1).padStart(2, '0')}</div>
       <h2>
-        <a href={pageHref(pageSlug, id)}>{section.title}</a>
+        <Link to={pageHref(pageSlug, id)}>{section.title}</Link>
       </h2>
       {section.body.map((paragraph) => (
         <p key={paragraph}>{paragraph}</p>

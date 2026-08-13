@@ -94,6 +94,10 @@ a {
   overflow-y: auto;
   background: var(--sidebar);
   border-right: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.sidebar::-webkit-scrollbar {
+  display: none;
 }
 .brand-row {
   flex: none;

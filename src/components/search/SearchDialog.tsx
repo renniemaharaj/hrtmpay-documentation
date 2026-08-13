@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ChangeEvent } from 'react'
 import { useAtom } from 'jotai'
+import { useNavigate } from 'react-router-dom'
 import { pageHref } from '../../lib/routing'
 import { searchDocumentation } from '../../lib/search'
 import { searchOpenAtom, searchQueryAtom } from '../../state/ui'
@@ -7,6 +8,7 @@ import type { SearchResult } from '../../types/documentation'
 import { Icon } from '../ui/Icon'
 
 export function SearchDialog() {
+  const navigate = useNavigate()
   const [searchOpen, setSearchOpen] = useAtom(searchOpenAtom)
   const [query, setQuery] = useAtom(searchQueryAtom)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -23,7 +25,7 @@ export function SearchDialog() {
     setQuery('')
   }
   const selectResult = (result: SearchResult): void => {
-    window.location.hash = pageHref(result.pageSlug, result.section).slice(1)
+    void navigate(pageHref(result.pageSlug, result.section))
     close()
   }
   const updateQuery = (event: ChangeEvent<HTMLInputElement>): void => setQuery(event.target.value)

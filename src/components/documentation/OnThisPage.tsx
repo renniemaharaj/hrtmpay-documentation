@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { pageHref } from '../../lib/routing'
 import { slugify } from '../../lib/slugify'
 import type { MarkdownHeading } from '../../lib/markdown'
@@ -19,9 +20,9 @@ export function OnThisPage({ headings, mobile = false, pageSlug, sections }: OnT
     <aside className={className}>
       <strong>On this page</strong>
       {links.map((section) => (
-        <a href={pageHref(pageSlug, section.id)} key={section.id}>
+        <Link key={section.id} to={pageHref(pageSlug, section.id)}>
           {section.title}
-        </a>
+        </Link>
       ))}
     </aside>
   )

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { getMarkdownHeadings } from '../../lib/markdown'
 import { slugify } from '../../lib/slugify'
 import type {
@@ -19,6 +19,7 @@ interface DocumentPageProps {
 
 export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
   const [copied, setCopied] = useState(false)
+  const [sourceVisible, setSourceVisible] = useState(false)
   const articleContent: string | undefined = page.articleContent
   const sections: readonly DocumentSectionContent[] = page.sections
   const articleHeadings = articleContent ? getMarkdownHeadings(articleContent) : undefined
@@ -28,6 +29,24 @@ export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
     setCopied(true)
     window.setTimeout(() => setCopied(false), 1600)
   }
+
+  useEffect(() => {
+    const toggleOfficialSource = (event: KeyboardEvent): void => {
+      if (
+        event.ctrlKey &&
+        !event.metaKey &&
+        event.shiftKey &&
+        event.key.toLowerCase() === 's' &&
+        page.sourceUrl
+      ) {
+        event.preventDefault()
+        setSourceVisible((visible) => !visible)
+      }
+    }
+
+    window.addEventListener('keydown', toggleOfficialSource)
+    return () => window.removeEventListener('keydown', toggleOfficialSource)
+  }, [page.sourceUrl])
 
   return (
     <div className="document-grid">
@@ -42,7 +61,7 @@ export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
               {copied ? 'Copied' : 'Copy link'}
             </button>
             <span>Updated Aug 12, 2026</span>
-            {page.sourceUrl && (
+            {page.sourceUrl && sourceVisible && (
               <a href={page.sourceUrl} rel="noreferrer" target="_blank">
                 Official source
               </a>

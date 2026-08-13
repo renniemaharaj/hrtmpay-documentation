@@ -1,12 +1,21 @@
 import { Provider, createStore } from 'jotai'
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { App } from './App'
+import { MemoryRouter, useLocation } from 'react-router-dom'
+import { DocumentationRoutes } from './DocumentationRouter'
+
+function CurrentLocation() {
+  const location = useLocation()
+  return <output data-testid="location">{`${location.pathname}${location.hash}`}</output>
+}
 
 function renderApp() {
   return render(
     <Provider store={createStore()}>
-      <App />
+      <MemoryRouter initialEntries={['/payroll']}>
+        <DocumentationRoutes />
+        <CurrentLocation />
+      </MemoryRouter>
     </Provider>,
   )
 }
@@ -40,7 +49,9 @@ describe('App', () => {
         screen.getByRole('heading', { level: 1, name: 'Payroll tax and reports' }),
       ).toBeInTheDocument()
     })
-    expect(window.location.hash).toBe('#/payroll-tax-and-reports/configure-income-tax-slabs')
+    expect(screen.getByTestId('location')).toHaveTextContent(
+      '/payroll-tax-and-reports#configure-income-tax-slabs',
+    )
   })
 
   it('switches theme and persists the choice', async () => {

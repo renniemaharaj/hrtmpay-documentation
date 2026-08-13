@@ -1,4 +1,5 @@
 import { useAtom } from 'jotai'
+import { Link } from 'react-router-dom'
 import { navigation } from '../../config/navigation'
 import { pages } from '../../content/pages'
 import { pageHref } from '../../lib/routing'
@@ -26,9 +27,9 @@ export function Sidebar({ activePage }: SidebarProps) {
       />
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
         <div className="brand-row">
-          <a aria-label="HrtmPay documentation home" className="brand" href={pageHref('payroll')}>
+          <Link aria-label="HrtmPay documentation home" className="brand" to={pageHref('payroll')}>
             <img alt="HrtmPay" className="brand-logo" src="/assets/logo.svg" />
-          </a>
+          </Link>
           <button
             aria-label="Close menu"
             className="icon-button sidebar-close"
@@ -44,13 +45,14 @@ export function Sidebar({ activePage }: SidebarProps) {
             <div className="nav-group" key={group.label}>
               <div className="nav-label">{group.label}</div>
               {group.pages.map((slug) => (
-                <a
+                <Link
                   className={activePage === slug ? 'active' : undefined}
-                  href={pageHref(slug)}
                   key={slug}
+                  onClick={closeSidebar}
+                  to={pageHref(slug)}
                 >
                   {pages[slug].title}
-                </a>
+                </Link>
               ))}
             </div>
           ))}

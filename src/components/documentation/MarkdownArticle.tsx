@@ -1,4 +1,5 @@
 import { Children, isValidElement, type ComponentPropsWithoutRef, type ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import ReactMarkdown from 'react-markdown'
 import rehypeRaw from 'rehype-raw'
 import remarkGfm from 'remark-gfm'
@@ -76,7 +77,7 @@ export function MarkdownArticle({ content, pageSlug }: MarkdownArticleProps) {
             const id = markdownSlug(title)
             return (
               <h2 id={id}>
-                <a href={pageHref(pageSlug, id)}>{children}</a>
+                <Link to={pageHref(pageSlug, id)}>{children}</Link>
               </h2>
             )
           },
