@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties, type ReactElement } from 'react'
+import { useState, type CSSProperties, type ReactElement } from 'react'
 
 export type MediaType = 'audio' | 'image' | 'video'
 
@@ -17,6 +17,10 @@ export interface MediaPlaceholderProps {
 }
 
 type MediaStatus = 'empty' | 'error' | 'loading' | 'ready'
+interface MediaState {
+  href: string | undefined
+  status: MediaStatus
+}
 
 function initialStatus(href: string | undefined): MediaStatus {
   return href ? 'loading' : 'empty'
@@ -29,29 +33,51 @@ export function MediaPlaceholder({
   mediaType,
   size,
 }: MediaPlaceholderProps) {
-  const [status, setStatus] = useState<MediaStatus>(() => initialStatus(href))
-
-  useEffect(() => setStatus(initialStatus(href)), [href])
+  const [mediaState, setMediaState] = useState<MediaState>(() => ({
+    href,
+    status: initialStatus(href),
+  }))
+  const status = mediaState.href === href ? mediaState.status : initialStatus(href)
+  const setStatus = (nextStatus: MediaStatus): void => {
+    setMediaState({ href, status: nextStatus })
+  }
 
   const style: CSSProperties = {
-    aspectRatio: size?.aspectRatio,
-    height: size?.height,
+    aspectRatio: status === 'ready' ? undefined : size?.aspectRatio,
+    height: status === 'ready' ? undefined : size?.height,
+    maxWidth: '100%',
     width: size?.width,
   }
   const media = href ? renderMedia(href, alt, captionsHref, mediaType, status, setStatus) : null
 
   return (
-    <figure className="media-placeholder" data-media-status={status} style={style}>
+    <figure
+      aria-busy={status === 'loading'}
+      className="media-placeholder"
+      data-media-status={status}
+      style={style}
+    >
       {media}
-      {status !== 'ready' && (
-        <div className="media-placeholder-message" role={status === 'error' ? 'alert' : undefined}>
+      {status === 'loading' && (
+        <div className="media-placeholder-skeleton" role="status">
+          <span>Loading {alt}</span>
+          <i />
+          <i />
+          <i />
+        </div>
+      )}
+      {status === 'empty' && (
+        <div className="media-placeholder-message">
           <strong>Placeholder for asset here</strong>
           <span>{alt}</span>
-          <small>
-            {status === 'error'
-              ? 'The content server asset is unavailable.'
-              : `Add a content server ${mediaType} URL to display this asset.`}
-          </small>
+          <small>{`Add a content server ${mediaType} URL to display this asset.`}</small>
+        </div>
+      )}
+      {status === 'error' && (
+        <div className="media-placeholder-message" role="alert">
+          <strong>Asset failed to load</strong>
+          <span>{alt}</span>
+          <small>The content server asset is unavailable.</small>
         </div>
       )}
       {status === 'ready' && <figcaption>{alt}</figcaption>}
