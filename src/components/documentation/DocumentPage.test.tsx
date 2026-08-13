@@ -18,8 +18,9 @@ describe('DocumentPage', () => {
       screen.getByRole('heading', { level: 2, name: 'Create salary structures' }),
     ).toBeInTheDocument()
     expect(screen.getByText('Before you submit')).toBeInTheDocument()
-    expect(screen.getAllByText('Placeholder for asset here')).toHaveLength(9)
-    expect(screen.getByText('Salary structure form in HrtmPay')).toBeInTheDocument()
+    const loadingStates = screen.getAllByRole('status')
+    expect(loadingStates).toHaveLength(9)
+    expect(loadingStates[0]).toHaveTextContent('Loading Salary structure form in HrtmPay')
     expect(screen.getByRole('img', { name: 'Salary structure form in HrtmPay' })).toHaveAttribute(
       'src',
       'https://frappe.io/files/salary-structureb0489a.webp',
