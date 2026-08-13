@@ -92,7 +92,7 @@ export const pageSlugs = [
   'performance-management',
   'payroll',
   'payroll-tax-and-reports',
-  'mobile-app',
+  // 'mobile-app',
 ] as const
 
 export type PageSlug = (typeof pageSlugs)[number]

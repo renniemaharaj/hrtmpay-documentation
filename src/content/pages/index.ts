@@ -1,7 +1,7 @@
 import { employeeLifecyclePage } from './employee-lifecycle'
 import { expenseManagementPage } from './expense-management'
 import { leaveManagementPage } from './leave-management'
-import { mobileAppPage } from './mobile-app'
+// import { mobileAppPage } from './mobile-app'
 import { payrollTaxPage } from './payroll-tax-and-reports'
 import { payrollPage } from './payroll'
 import { performanceManagementPage } from './performance-management'
@@ -40,7 +40,7 @@ const pageSummaries: Readonly<Record<PageSlug, DocumentPage>> = {
   'performance-management': performanceManagementPage,
   payroll: payrollPage,
   'payroll-tax-and-reports': payrollTaxPage,
-  'mobile-app': mobileAppPage,
+  // 'mobile-app': mobileAppPage,
 }
 
 export const pages: Readonly<Record<PageSlug, DocumentPage>> = Object.fromEntries(

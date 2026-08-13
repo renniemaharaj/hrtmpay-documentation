@@ -32,8 +32,8 @@ describe('documentation registry', () => {
       page.sections.flatMap((section) => section.media ?? []),
     )
 
-    expect(featurePages).toHaveLength(9)
-    expect(media.length).toBeGreaterThan(65)
+    expect(featurePages).toHaveLength(8)
+    expect(media.length).toBeGreaterThan(63)
     media.forEach((asset) => expect(asset.href).toMatch(/^https:\/\/frappe\.io\/files\//))
   })
 
