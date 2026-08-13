@@ -1,8 +1,8 @@
 export function Footer() {
   return (
     <footer>
-      <span className="brand-mark small">F</span>
-      <p>Built as an editable documentation starter for a customized Frappe HR installation.</p>
+      <img alt="HrtmPay" className="footer-logo" src="/assets/logo.svg" />
+      <p>HrtmPay documentation</p>
     </footer>
   )
 }

@@ -6,7 +6,7 @@ import { payrollPage } from '../../content/pages/payroll'
 import { DocumentPage } from './DocumentPage'
 
 describe('DocumentPage', () => {
-  it('renders the page hierarchy, guidance, and product images', () => {
+  it('renders the page hierarchy, guidance, and product media', () => {
     render(
       <Provider store={createStore()}>
         <DocumentPage page={payrollPage} pageSlug="payroll" />
@@ -18,9 +18,15 @@ describe('DocumentPage', () => {
       screen.getByRole('heading', { level: 2, name: 'Create salary structures' }),
     ).toBeInTheDocument()
     expect(screen.getByText('Before you submit')).toBeInTheDocument()
-    expect(screen.getByAltText('Salary structure form in Frappe HR')).toHaveAttribute(
+    expect(screen.getAllByText('Placeholder for asset here')).toHaveLength(9)
+    expect(screen.getByText('Salary structure form in HrtmPay')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: 'Salary structure form in HrtmPay' })).toHaveAttribute(
       'src',
-      '/assets/salary-structure.webp',
+      'https://frappe.io/files/salary-structureb0489a.webp',
+    )
+    expect(screen.getByLabelText('Payroll entry walkthrough')).toHaveAttribute(
+      'src',
+      'https://frappe.io/files/payroll-entry.mp4',
     )
   })
 

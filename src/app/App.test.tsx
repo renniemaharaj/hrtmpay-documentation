@@ -12,6 +12,20 @@ function renderApp() {
 }
 
 describe('App', () => {
+  it('uses both search triggers to open the same search dialog', async () => {
+    const user = userEvent.setup()
+    renderApp()
+    const searchTriggers = screen.getAllByRole('button', { name: 'Search documentation' })
+
+    expect(searchTriggers).toHaveLength(2)
+
+    for (const trigger of searchTriggers) {
+      await user.click(trigger)
+      expect(screen.getByRole('dialog', { name: 'Search documentation' })).toBeInTheDocument()
+      await user.keyboard('{Escape}')
+    }
+  })
+
   it('opens search with the keyboard, filters real content, and navigates to it', async () => {
     const user = userEvent.setup()
     renderApp()

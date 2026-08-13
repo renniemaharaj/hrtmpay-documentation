@@ -1,6 +1,7 @@
 import { useAtom } from 'jotai'
-import { darkThemeAtom, searchOpenAtom, sidebarOpenAtom } from '../../state/ui'
+import { darkThemeAtom, sidebarOpenAtom } from '../../state/ui'
 import type { DocumentPage } from '../../types/documentation'
+import { SearchTrigger } from '../search/SearchTrigger'
 import { Icon } from '../ui/Icon'
 
 interface HeaderProps {
@@ -9,7 +10,6 @@ interface HeaderProps {
 
 export function Header({ page }: HeaderProps) {
   const [darkTheme, setDarkTheme] = useAtom(darkThemeAtom)
-  const [, setSearchOpen] = useAtom(searchOpenAtom)
   const [, setSidebarOpen] = useAtom(sidebarOpenAtom)
 
   return (
@@ -30,11 +30,7 @@ export function Header({ page }: HeaderProps) {
         <strong>{page.title}</strong>
       </div>
       <div className="top-actions">
-        <button className="header-search" onClick={() => setSearchOpen(true)} type="button">
-          <Icon name="search" size={16} />
-          <span>Search</span>
-          <kbd>Ctrl K</kbd>
-        </button>
+        <SearchTrigger />
         <button
           aria-label={`Use ${darkTheme ? 'light' : 'dark'} theme`}
           className="icon-button"

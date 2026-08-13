@@ -1,8 +1,14 @@
 import { useState } from 'react'
+import { getMarkdownHeadings } from '../../lib/markdown'
 import { slugify } from '../../lib/slugify'
-import type { DocumentPage as DocumentPageContent, PageSlug } from '../../types/documentation'
+import type {
+  DocumentPage as DocumentPageContent,
+  DocumentSection as DocumentSectionContent,
+  PageSlug,
+} from '../../types/documentation'
 import { Icon } from '../ui/Icon'
 import { DocumentSection } from './DocumentSection'
+import { MarkdownArticle } from './MarkdownArticle'
 import { OnThisPage } from './OnThisPage'
 import { PageNavigation } from './PageNavigation'
 
@@ -13,6 +19,9 @@ interface DocumentPageProps {
 
 export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
   const [copied, setCopied] = useState(false)
+  const articleContent: string | undefined = page.articleContent
+  const sections: readonly DocumentSectionContent[] = page.sections
+  const articleHeadings = articleContent ? getMarkdownHeadings(articleContent) : undefined
 
   const copyLink = async (): Promise<void> => {
     await navigator.clipboard.writeText(window.location.href)
@@ -33,6 +42,11 @@ export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
               {copied ? 'Copied' : 'Copy link'}
             </button>
             <span>Updated Aug 12, 2026</span>
+            {page.sourceUrl && (
+              <a href={page.sourceUrl} rel="noreferrer" target="_blank">
+                Official source
+              </a>
+            )}
           </div>
         </div>
         {page.note && (
@@ -41,18 +55,22 @@ export function DocumentPage({ page, pageSlug }: DocumentPageProps) {
             <p>{page.note}</p>
           </aside>
         )}
-        <OnThisPage mobile pageSlug={pageSlug} sections={page.sections} />
-        {page.sections.map((section, index) => (
-          <DocumentSection
-            index={index}
-            key={slugify(section.title)}
-            pageSlug={pageSlug}
-            section={section}
-          />
-        ))}
+        <OnThisPage headings={articleHeadings} mobile pageSlug={pageSlug} sections={sections} />
+        {articleContent ? (
+          <MarkdownArticle content={articleContent} pageSlug={pageSlug} />
+        ) : (
+          sections.map((section: DocumentSectionContent, index: number) => (
+            <DocumentSection
+              index={index}
+              key={slugify(section.title)}
+              pageSlug={pageSlug}
+              section={section}
+            />
+          ))
+        )}
         <PageNavigation pageSlug={pageSlug} />
       </main>
-      <OnThisPage pageSlug={pageSlug} sections={page.sections} />
+      <OnThisPage headings={articleHeadings} pageSlug={pageSlug} sections={sections} />
     </div>
   )
 }

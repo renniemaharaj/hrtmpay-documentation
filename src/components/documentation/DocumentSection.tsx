@@ -1,6 +1,11 @@
 import { pageHref } from '../../lib/routing'
 import { slugify } from '../../lib/slugify'
-import type { DocumentSection as DocumentSectionContent, PageSlug } from '../../types/documentation'
+import type {
+  DocumentMedia,
+  DocumentSection as DocumentSectionContent,
+  PageSlug,
+} from '../../types/documentation'
+import { MediaPlaceholder } from '../media/MediaPlaceholder'
 
 interface DocumentSectionProps {
   index: number
@@ -10,6 +15,7 @@ interface DocumentSectionProps {
 
 export function DocumentSection({ index, pageSlug, section }: DocumentSectionProps) {
   const id = slugify(section.title)
+  const media: readonly DocumentMedia[] = section.media ?? []
 
   return (
     <section className="doc-section" id={id}>
@@ -33,12 +39,15 @@ export function DocumentSection({ index, pageSlug, section }: DocumentSectionPro
           <p>{section.callout.text}</p>
         </aside>
       )}
-      {section.image && section.imageAlt && (
-        <figure>
-          <img alt={section.imageAlt} loading="lazy" src={section.image} />
-          <figcaption>{section.imageAlt}</figcaption>
-        </figure>
-      )}
+      {media.map((asset: DocumentMedia) => (
+        <MediaPlaceholder
+          alt={asset.alt}
+          href={asset.href}
+          key={asset.href}
+          mediaType={asset.mediaType}
+          size={{ aspectRatio: '16 / 9', width: '100%' }}
+        />
+      ))}
     </section>
   )
 }

@@ -1,5 +1,5 @@
 {
-  "name": "frappe-hr-docs-starter",
+  "name": "hrtmpay-documentation",
   "private": true,
   "version": "0.2.0",
   "type": "module",
@@ -17,13 +17,17 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "check:content": "node scripts/check-forbidden-characters.mjs",
+    "validate:media": "node scripts/validate-remote-media.mjs",
     "quality": "npm run check:content && npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build",
     "prepare": "husky"
   },
   "dependencies": {
     "jotai": "^2.13.1",
     "react": "^19.1.1",
-    "react-dom": "^19.1.1"
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0",
+    "rehype-raw": "^7.0.0",
+    "remark-gfm": "^4.0.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.33.0",
